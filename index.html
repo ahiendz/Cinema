@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NOIRFLIX Cinema</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#1a1a15", /* Slightly adjusted for deeper black noir feel while respecting the vibe */
+                        "surface-dark": "#23220f",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex justify-center">
+<div class="layout-content-container flex w-full max-w-[1440px] px-6 lg:px-12 py-4">
+<div class="flex w-full items-center justify-between gap-6">
+<!-- Logo Area -->
+<div class="flex items-center gap-2 cursor-pointer group">
+<div class="size-8 text-primary transition-transform group-hover:rotate-12">
+<span class="material-symbols-outlined text-[32px]">movie_filter</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">NOIR<span class="text-primary">FLIX</span></h2>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden lg:flex items-center gap-8">
+<a class="text-white text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-white/70 text-sm font-medium hover:text-primary transition-colors" href="#">Movies</a>
+<a class="text-white/70 text-sm font-medium hover:text-primary transition-colors" href="#">Genres</a>
+<a class="text-white/70 text-sm font-medium hover:text-primary transition-colors" href="#">Experiences</a>
+</div>
+<!-- Search & Actions -->
+<div class="flex items-center gap-4">
+<label class="hidden md:flex relative w-64 h-10 group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-white/50 group-focus-within:text-primary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full h-full rounded-full border-none bg-surface-dark py-2 pl-10 pr-4 text-sm text-white placeholder-white/30 focus:ring-1 focus:ring-primary focus:bg-[#2d2c14] transition-all" placeholder="Search movies..." type="text"/>
+</label>
+<a class="flex h-10 items-center justify-center rounded-full bg-primary px-6 text-black text-sm font-bold tracking-wide hover:bg-[#e6e205] hover:scale-105 transition-all" href="login.html">
+                                    Login
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full">
+<!-- Hero Section -->
+<section class="w-full max-w-[1440px] px-4 lg:px-8 pt-6 pb-10">
+<div class="relative w-full overflow-hidden rounded-xl bg-surface-dark min-h-[560px] lg:min-h-[640px] flex items-end shadow-2xl shadow-black/50">
+<!-- Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-[20s] hover:scale-105" data-alt="Dark dramatic city skyline at night with rain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0XFf4Jvgs9j7VOVoI00W28_u5_a8vW333xS-JR8fw0Uk3VF_U-2DlxjfjhxDnG1kuwE256yYPToD7sPgVryuxqmUPFMbJB-jDebc8yVTmXcMFIYY0vqtat-_SoPXGsCEjVnohUZfVO7JMyR6ZkLwrfcKR2LrEoe304QqQ1ZswezpWucePpfGZe1IgCL_rkd4ZH2U3vv79Jfx6wiCg8nxhhp3ygeX3266LSPXD7A4gAi-antIUQvTxSln7jeiuLOx7zqpLC164v6mZ");'></div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background-dark/90 via-transparent to-transparent"></div>
+<!-- Content -->
+<div class="relative z-10 p-8 lg:p-16 flex flex-col gap-6 max-w-2xl">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-primary text-black text-xs font-bold uppercase tracking-wider">Premieres Tonight</span>
+<span class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-medium backdrop-blur-sm border border-white/10">Action / Thriller</span>
+<span class="flex items-center gap-1 text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                9.8
+                            </span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="text-5xl lg:text-7xl font-black text-white leading-[0.9] tracking-tighter drop-shadow-lg">
+                                THE SHADOWS <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-white">AWAIT</span>
+</h1>
+<p class="text-white/80 text-lg lg:text-xl font-normal leading-relaxed max-w-lg mt-4 text-shadow-sm">
+                                In a city that never sleeps, truth is the only currency worth dying for. Experience cinema in its purest form.
+                            </p>
+</div>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="flex items-center gap-2 h-12 px-8 rounded-full bg-primary text-black text-base font-bold hover:bg-white transition-all hover:shadow-[0_0_20px_rgba(249,245,6,0.5)]">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+                                Book Tickets
+                            </button>
+<button class="flex items-center gap-2 h-12 px-8 rounded-full bg-white/10 text-white border border-white/20 text-base font-bold hover:bg-white/20 backdrop-blur-md transition-all">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+                                Watch Trailer
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters / Genres Quick Links -->
+<section class="w-full max-w-[1440px] px-6 lg:px-12 py-4">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar py-2">
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-dark border border-white/10 text-white/90 text-sm font-medium hover:border-primary hover:text-primary transition-colors">All Movies</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent border border-white/10 text-white/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Action</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent border border-white/10 text-white/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Sci-Fi</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent border border-white/10 text-white/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Horror</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent border border-white/10 text-white/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Drama</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-transparent border border-white/10 text-white/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Thriller</button>
+</div>
+</section>
+<!-- Now Showing Section -->
+<section class="w-full max-w-[1440px] flex flex-col px-6 lg:px-12 py-8">
+<div class="flex items-center justify-between mb-6 px-2">
+<h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+<span class="w-1 h-6 bg-primary rounded-full block"></span>
+                        Now Showing
+                    </h2>
+<a class="text-sm font-medium text-white/50 hover:text-primary flex items-center gap-1 transition-colors" href="#">
+                        View All 
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar pb-8 -mx-4 px-4 scroll-smooth snap-x">
+<!-- Card 1 -->
+<div class="flex-none w-[200px] md:w-[240px] p-2 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden mb-3 shadow-lg shadow-black/20 group-hover:shadow-[0_0_25px_rgba(249,245,6,0.15)] transition-all duration-300 group-hover:-translate-y-2 ring-1 ring-white/10 group-hover:ring-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Dark knight joker poster art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUml4JSSRAgIl4OEO-YNW_wxUh5mcDoGuohOk0nfKOcyTwslYhNW5JoO4C1QRg1ck7VU5yw1XHnEndkq_4GWOwU-FMy3Wa2IliQa6FEidZyBj4nlz27Hro4CyKe0qnw2ZYck7qw4fw-A71p8sNPDwX5QGSWKxCXLTS4-t6T9j-wCSp5rERC5tAuy7K4sdUSAZJ29r9jPrLxsroiEqepYpXTZfcB8NaVn0hIIr06py3lg1pl3roTXUcnffTMJ93MLcqv9taYiKS9KrX");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md border border-white/10">
+<span class="text-xs font-bold text-primary">IMAX</span>
+</div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-primary text-black text-xs font-bold px-4 py-2 rounded-full transition-all duration-300 w-[90%] shadow-lg">
+                                Book Now
+                            </button>
+</div>
+<h3 class="text-white text-base font-bold truncate group-hover:text-primary transition-colors">The Dark Knight</h3>
+<p class="text-white/40 text-sm">Action • 2h 32m</p>
+</div>
+<!-- Card 2 -->
+<div class="flex-none w-[200px] md:w-[240px] p-2 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden mb-3 shadow-lg shadow-black/20 group-hover:shadow-[0_0_25px_rgba(249,245,6,0.15)] transition-all duration-300 group-hover:-translate-y-2 ring-1 ring-white/10 group-hover:ring-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Cyberpunk futuristic city poster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUHKw6nfKVZAd3hWC67HYExNw-6paVs60t196E5qs78QhWR2_Dp-CwqMaN6jydhwFGoVXMUAofMvszqbGkn_ks8CKziyvNoTtJZ9x66iB2dfXjzJqT_yTSoa0Gv6jjG_LLHYvGO2qKaAh_rxU7rb2BQgEphBRvCskN8mvGKZln-Ajs1MCRuMja5nIcR9auzTOFYv0N3uTASSzJ-cHijo595YsTQ8EU9OcTrU3l6ArSveQmP7yyUCea1NcU3yvqqAu9vZqv3YLLmTKT");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-primary text-black text-xs font-bold px-4 py-2 rounded-full transition-all duration-300 w-[90%] shadow-lg">
+                                Book Now
+                            </button>
+</div>
+<h3 class="text-white text-base font-bold truncate group-hover:text-primary transition-colors">Blade Runner 2049</h3>
+<p class="text-white/40 text-sm">Sci-Fi • 2h 44m</p>
+</div>
+<!-- Card 3 -->
+<div class="flex-none w-[200px] md:w-[240px] p-2 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden mb-3 shadow-lg shadow-black/20 group-hover:shadow-[0_0_25px_rgba(249,245,6,0.15)] transition-all duration-300 group-hover:-translate-y-2 ring-1 ring-white/10 group-hover:ring-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Desert dunes minimalist poster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADeCN-zFnljZUI8lmUVwMGygfsrjweyjY7-ionqAkwMEQ0X7SXtOVGj-B3lCSVBjAt15Qnc3bIIYJaxi0yrK6KuzkkEG_z4Pg8RPlKczHtCyPCF0x9fg48ritJHjN6VuLDVJYj4ZFASl9XFBMQ0L2kvuNq-gVUY8UGTSrQfu0LpgoQSFz1F4qMog4qLidqhmpayjNb7UngQ1kG4PI1thFYBH1yBb2Hnnx0ppFgnpxbSXQn-Ec1xvRoE7f8g6_fFTPnY9hZu8GSFGab");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md border border-white/10">
+<span class="text-xs font-bold text-primary">DOLBY</span>
+</div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-primary text-black text-xs font-bold px-4 py-2 rounded-full transition-all duration-300 w-[90%] shadow-lg">
+                                Book Now
+                            </button>
+</div>
+<h3 class="text-white text-base font-bold truncate group-hover:text-primary transition-colors">Dune: Part Two</h3>
+<p class="text-white/40 text-sm">Sci-Fi • 2h 46m</p>
+</div>
+<!-- Card 4 -->
+<div class="flex-none w-[200px] md:w-[240px] p-2 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden mb-3 shadow-lg shadow-black/20 group-hover:shadow-[0_0_25px_rgba(249,245,6,0.15)] transition-all duration-300 group-hover:-translate-y-2 ring-1 ring-white/10 group-hover:ring-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Abstract mind bending architecture poster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVPK_RhDvmbG1PUc6EfOoUMil4DF-DOgoFQlXfNeYmYu8vDbbo83F6FswRxCL4KjhwhJlJsjpOqxyv2hu7gS5512PWw1FYuBjbo66sC3glACZuriV8DcD3eGq_QBy4rnHBbxkbnzlA5XB_Q3nKLz_Qaroq2MGYenyfX5T27iZpTFsDqOOq6ZBkCDEqFI0sFHC65wKkwKlODBY2A9Ibsg-5Nxvr2UcT7IMdFX5Nox0B3q7hkR7ddhCQ0kv3yi1SsPxgzcToN-ktvp7c");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-primary text-black text-xs font-bold px-4 py-2 rounded-full transition-all duration-300 w-[90%] shadow-lg">
+                                Book Now
+                            </button>
+</div>
+<h3 class="text-white text-base font-bold truncate group-hover:text-primary transition-colors">Inception</h3>
+<p class="text-white/40 text-sm">Sci-Fi • 2h 28m</p>
+</div>
+<!-- Card 5 -->
+<div class="flex-none w-[200px] md:w-[240px] p-2 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden mb-3 shadow-lg shadow-black/20 group-hover:shadow-[0_0_25px_rgba(249,245,6,0.15)] transition-all duration-300 group-hover:-translate-y-2 ring-1 ring-white/10 group-hover:ring-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Retro neon car poster" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjTpxb6D-NNxKAQ3BYmvyfYv4VEcLBlYHt4n6LMSh520whAtquCrhmmTg8qTKYTypBecU7dzZlVsyQyXId6tUyxW7AnVST000XqLc2IA9Xwb-H9C0oZE8SFl74sxKOLkbYkgJfU9mw48JGXn4gfEgCjcDRlhO4Aq70NZ9gbOrPwjpkIUXAJuPSZuQyNrSlqhU-1wX52L9pYu95tIuSZkQAZH5TT0-AByX2k6XNLe8JGYdH71m5hWgrMCg0odp7WuWHTxOQSp1F1rgW");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-primary text-black text-xs font-bold px-4 py-2 rounded-full transition-all duration-300 w-[90%] shadow-lg">
+                                Book Now
+                            </button>
+</div>
+<h3 class="text-white text-base font-bold truncate group-hover:text-primary transition-colors">Drive</h3>
+<p class="text-white/40 text-sm">Crime • 1h 40m</p>
+</div>
+</div>
+</section>
+<!-- Coming Soon Section (Styled differently - Landscape cards) -->
+<section class="w-full max-w-[1440px] flex flex-col px-6 lg:px-12 py-8 bg-surface-dark/30 rounded-3xl mb-10">
+<div class="flex items-center justify-between mb-6 px-2">
+<h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+<span class="w-1 h-6 bg-white/20 rounded-full block"></span>
+                        Coming Soon
+                    </h2>
+<div class="flex gap-2">
+<button class="size-8 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-all">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+<button class="size-8 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-all">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Landscape Card 1 -->
+<div class="group relative flex flex-col gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Green digital rain matrix pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDdhR0rXVx41bQwzfMdF696_nV5IPzanw9T88KzMyIbLAEveFbfHE-LFw3bqQZaeRAAPLEz-XD5j_xNUyhDWvis3zatLuWBXY7zX61P5CGcobR_lGrkS2eZPeJZ3aONAsIqnPuIkHmeLJDSdGVlmDufPS48xEghTjKeQ8HYYs0khMsZJkIe-5j913Cbb2cPg_zxKj_Or3dlqpYkz_0V3k-JADZUMHMsJgpufV-Y66D4ja54Uu3BkFCAffh3ZHxrJTIWSPJGq2zjWOt-");'></div>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+<!-- Date Badge -->
+<div class="absolute top-3 left-3 bg-primary text-black px-3 py-1 rounded-md font-bold text-xs shadow-md">
+                                NOV 12
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">The Matrix: Resurgence</h3>
+<p class="text-sm text-white/50 mt-1">Sci-Fi • Action</p>
+</div>
+<button class="size-10 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-black transition-all">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+</div>
+</div>
+<!-- Landscape Card 2 -->
+<div class="group relative flex flex-col gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Dark astronaut in space" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-l__5GNcskaOX5XmPaU4vXqZCp-UZzj0L7ShFoKyobLD4zcI84pnxL6p9AqKf-DRz6eV68mtYqTL_IXjWsecTfbvyfYbuqHMBEH_LMhIDY1rJ5t1c5f35dUPFwTs6rkaBn7UDVkZvXJ1E_6BQ45VKL3kHeav8JNp1bjG-nGfwzkvqb0pGWDHGxOp5tj9EAoLI9YLJ63OzxniJAmjwqmPzaNDngFgev9Jm_vTf8jyG-xvWNsyEQTT4SGpiDjTipIFzIU0QGsu3jvfg");'></div>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+<div class="absolute top-3 left-3 bg-white text-black px-3 py-1 rounded-md font-bold text-xs shadow-md">
+                                DEC 05
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Interstellar 2</h3>
+<p class="text-sm text-white/50 mt-1">Adventure • Drama</p>
+</div>
+<button class="size-10 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-black transition-all">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+</div>
+</div>
+<!-- Landscape Card 3 -->
+<div class="group relative flex flex-col gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Red moody lighting scene" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDD1dl04aX9j5k4uiiZbVxe8cMPSzM_ZGbks4zQGHkMqVIgfMUqC4EmZz-aQJ4zSdMpKnf_xfyhNBVth9XQg9v_5iATkVmjmtyzEksy-yU6IBysO10VAeGVvYHe_VZiekxeI5O3oYMxfMtXvsdVGLHg1TX9bL9ZgLNlc2j-6qGp3MrOfNqlqWLcF94GXo_cf_zwSTAjIc8uj7mPkkTOxyFRbluVNE397Kt6ZUueg0S-YHhgY9lCFT3arnVgLF4wfFx8VXrtLb0h3nrf");'></div>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+<div class="absolute top-3 left-3 bg-white text-black px-3 py-1 rounded-md font-bold text-xs shadow-md">
+                                DEC 21
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Nightcrawler</h3>
+<p class="text-sm text-white/50 mt-1">Thriller • Crime</p>
+</div>
+<button class="size-10 rounded-full bg-white/5 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-black transition-all">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / CTA Section -->
+<section class="w-full max-w-[1440px] px-6 lg:px-12 pb-16">
+<div class="w-full rounded-2xl bg-gradient-to-r from-primary to-[#e6e205] p-10 md:p-16 relative overflow-hidden">
+<!-- Decorative Circle -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/20 blur-3xl"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-xl">
+<h2 class="text-3xl md:text-4xl font-black text-black mb-2">Join the Noir Club</h2>
+<p class="text-black/70 font-medium text-lg">Get exclusive access to midnight premieres, private screenings, and limited edition merchandise.</p>
+</div>
+<div class="flex w-full md:w-auto gap-3">
+<input class="h-12 px-6 rounded-full border-none bg-black/10 text-black placeholder:text-black/40 focus:ring-2 focus:ring-black min-w-[280px]" placeholder="Enter your email" type="email"/>
+<button class="h-12 px-8 rounded-full bg-black text-white font-bold hover:bg-black/80 transition-all">
+                                Subscribe
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-dark border-t border-white/5 py-12">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px] text-primary">movie_filter</span>
+<span class="text-white font-bold text-lg">NOIRFLIX</span>
+</div>
+<div class="flex gap-8 text-sm text-white/50">
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="flex gap-4">
+<a class="size-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all" href="#">
+<!-- Using abstract shapes for social icons since no brands allowed specifically in material symbols usually, representing generic social -->
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="size-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
